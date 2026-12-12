@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Статті — PIXEL PRESS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="desktop-icons">
+    <a class="icon" href="index.html"><span class="pic">💾</span><b>Головна</b></a>
+    <a class="icon" href="articles.html"><span class="pic">📁</span><b>Статті</b></a>
+    <a class="icon" href="music.html"><span class="pic">🎵</span><b>Музика</b></a>
+  </div>
+
+  <div class="window" id="list">
+    <div class="titlebar">
+      <span class="ico">📁</span>
+      <span class="title">Усі статті</span>
+      <span class="btns">
+        <a class="btn-sys" href="#list">_</a>
+        <a class="btn-sys" href="#list">□</a>
+        <a class="btn-sys" href="index.html">✕</a>
+      </span>
+    </div>
+
+    <div class="menubar">
+      <a href="index.html">Головна</a>
+      <a href="articles.html" class="active">Статті</a>
+      <a href="music.html">Музика</a>
+      <a href="index.html#contacts">Контакти</a>
+    </div>
+
+    <div class="addressbar">
+      <a class="button" href="index.html">⬅ Назад</a>
+      <div class="field">pixelpress.net/articles</div>
+    </div>
+
+    <div class="content">
+      <h2>📂 Архів статей</h2>
+      <p>Натисніть на назву, щоб відкрити статтю.</p>
+
+      <table class="files">
+        <thead>
+          <tr>
+            <th>Назва</th>
+            <th class="hide-m">Розділ</th>
+            <th class="hide-m">Автор</th>
+            <th>Дата</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <!-- ============================================================
+               ЯК ДОДАТИ СТАТТЮ В СПИСОК:
+               1. Скопіюйте один блок <tr> ... </tr> нижче
+               2. Вставте його НАД попереднім (нові статті — зверху)
+               3. Змініть: посилання (href), назву, опис, розділ, автора, дату
+               ============================================================ -->
+
+          <!-- ШАБЛОН РЯДКА (скопіюйте і вставте вище, прибравши коментар)
+          <tr>
+            <td><a href="article-nazva.html">📄 Назва вашої статті</a>
+              <span class="sub">Коротенький опис статті в одне речення.</span></td>
+            <td class="hide-m"><span class="tag">Рецензія</span></td>
+            <td class="hide-m">Ім'я автора</td>
+            <td>09.12.2026</td>
+          </tr>
+          -->
+
+          
+
+        </tbody>
+      </table>
+    </div>
+
+    <div class="statusbar">
+      <div>Pixel Press · Статті</div>
+      <div>💽 Pixel Press</div>
+    </div>
+  </div>
+
+  <div class="taskbar">
+    <a class="button start" href="index.html">💿 Меню</a>
+    <a class="task off" href="index.html">🎮 Головна</a>
+    <a class="task" href="articles.html">📁 Статті</a>
+    <a class="task off" href="music.html">🎵 Музика</a>
+    <div class="tray">🔊 &nbsp;Pixel Press</div>
+  </div>
+
+</body>
+</html>

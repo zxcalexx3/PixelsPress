@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Музика — PIXEL PRESS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="desktop-icons">
+    <a class="icon" href="index.html"><span class="pic">💾</span><b>Головна</b></a>
+    <a class="icon" href="articles.html"><span class="pic">📁</span><b>Статті</b></a>
+    <a class="icon" href="music.html"><span class="pic">🎵</span><b>Музика</b></a>
+  </div>
+
+  <div class="window" id="player">
+    <div class="titlebar">
+      <span class="ico">🎵</span>
+      <span class="title">Pixel Press Player</span>
+      <span class="btns">
+        <a class="btn-sys" href="#player">_</a>
+        <a class="btn-sys" href="#player">□</a>
+        <a class="btn-sys" href="index.html">✕</a>
+      </span>
+    </div>
+
+    <div class="menubar">
+      <a href="index.html">Головна</a>
+      <a href="articles.html">Статті</a>
+      <a href="music.html" class="active">Музика</a>
+      <a href="index.html#contacts">Контакти</a>
+    </div>
+
+    <div class="addressbar">
+      <a class="button" href="index.html">⬅ Назад</a>
+      <div class="field">pixelpress.net/music</div>
+    </div>
+
+    <div class="content">
+      <h2>🎧 Музичний куток</h2>
+      <p>Обирайте трек зі списку, слухайте й перемотуйте. Під кожною піснею — опис і посилання на автора.</p>
+
+      <div class="wmp" id="wmp">
+        <div class="wmp-cover" id="cover">💿</div>
+        <div class="wmp-main">
+          <div class="wmp-now" id="now">Зараз у плеєрі</div>
+          <h3 class="wmp-title" id="title">Немає треків</h3>
+          <div class="wmp-artist" id="artist"></div>
+          <p class="wmp-desc" id="desc"></p>
+          <div class="wmp-links" id="links"></div>
+          <div class="eq" id="eq" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="wmp-seek">
+            <span class="time" id="cur">0:00</span>
+            <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="Перемотування">
+            <span class="time" id="dur">0:00</span>
+          </div>
+          <div class="wmp-ctrl">
+            <button class="ctl" id="prev" title="Попередній" aria-label="Попередній">⏮</button>
+            <button class="ctl" id="back" title="−10 секунд" aria-label="Назад на 10 секунд">⏪</button>
+            <button class="ctl play" id="play" title="Грати / пауза" aria-label="Грати або пауза">▶</button>
+            <button class="ctl" id="fwd" title="+10 секунд" aria-label="Вперед на 10 секунд">⏩</button>
+            <button class="ctl" id="next" title="Наступний" aria-label="Наступний">⏭</button>
+            <button class="ctl" id="loop" title="Повтор треку" aria-label="Повтор">🔁</button>
+            <div class="wmp-vol">🔊 <input type="range" id="vol" min="0" max="100" value="80" aria-label="Гучність"></div>
+          </div>
+        </div>
+      </div>
+
+      <h3>📃 Плейлист</h3>
+      <ul class="playlist" id="playlist"></ul>
+      <audio id="audio" preload="metadata"></audio>
+    </div>
+
+    <div class="statusbar">
+      <div id="status">Pixel Press · Музика</div>
+      <div>💽 Pixel Press</div>
+    </div>
+  </div>
+
+  <div class="taskbar">
+    <a class="button start" href="index.html">💿 Меню</a>
+    <a class="task off" href="index.html">🎮 Головна</a>
+    <a class="task off" href="articles.html">📁 Статті</a>
+    <a class="task" href="music.html">🎵 Музика</a>
+    <div class="tray">🔊 &nbsp;Pixel Press</div>
+  </div>
+
+<script>
+/* ==================================================================
+   ЯК ДОДАТИ ПІСНЮ:
+   1. Покладіть mp3-файл і обкладинку (jpg/png) у папку  music/
+   2. Скопіюйте один блок { ... }, вставте НАД попереднім (нові — зверху)
+   3. Змініть поля. Усі поля, крім title і src, необов'язкові.
+   4. Видаліть демо-трек, коли додасте свій
+
+   Шаблон (скопіюйте всередину TRACKS, не забудьте кому між блоками):
+
+   {
+     title:  "Назва пісні",
+     artist: "Ім'я автора",
+     description: "Кілька речень про пісню.",
+     cover:  "music/nazva.jpg",
+     src:    "music/nazva.mp3",
+     links: [
+       { name: "TikTok",    url: "https://www.tiktok.com/@автор" },
+       { name: "Instagram", url: "https://www.instagram.com/автор" },
+       { name: "YouTube",   url: "https://www.youtube.com/@автор" }
+     ]
+   },
+   ================================================================== */
+const TRACKS = [
+  {
+    title: "Я за все хароше",
+    artist: "Хейтспіч",
+    cover: "hejtspic-a-za-vse-horose.webp",
+    src: "hatespich1.mp3",
+    links: [
+      { name: "Головна", url: "index.html" }
+    ]
+  }
+  ,
+  {
+    title: "Мадонна",
+    artist: "Жадан і собаки",
+    cover: "zadan-i-sobaki-madonna.webp",
+    src: "zhadan1.mp3",
+    links: [
+      { name: "Головна", url: "index.html" }
+    ]
+  }
+];
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const audio = $('audio'), wmp = $('wmp'), seek = $('seek'), vol = $('vol');
+  let idx = -1, dragging = false;
+
+  const fmt = s => {
+    if (!isFinite(s)) return '0:00';
+    s = Math.floor(s);
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  };
+  const fill = (el, v, max) => el.style.setProperty('--p', (max ? v / max * 100 : 0) + '%');
+
+  function linkIcon(url) {
+    const u = url.toLowerCase();
+    if (u.includes('tiktok')) return '🎵';
+    if (u.includes('instagram')) return '📷';
+    if (u.includes('youtu')) return '▶';
+    if (u.includes('t.me') || u.includes('telegram')) return '✈';
+    if (u.includes('spotify')) return '🟢';
+    if (u.includes('soundcloud')) return '☁';
+    if (u.includes('facebook')) return '👤';
+    return '🔗';
+  }
+  function safeUrl(u) {
+    return /^(https?:\/\/|[\w./-]+\.html)/i.test(u) ? u : null;
+  }
+  function setCover(el, src, size) {
+    el.textContent = '';
+    if (src) {
+      const img = document.createElement('img');
+      img.src = src; img.alt = '';
+      img.onerror = () => { el.textContent = '💿'; };
+      el.appendChild(img);
+    } else el.textContent = '💿';
+  }
+
+  function renderList() {
+    const ul = $('playlist');
+    ul.textContent = '';
+    if (!TRACKS.length) {
+      ul.innerHTML = '<li class="player-empty" style="display:block;cursor:default">Поки що тут порожньо — скоро з\'являться пісні.</li>';
+      return;
+    }
+    TRACKS.forEach((t, i) => {
+      const li = document.createElement('li');
+      li.tabIndex = 0;
+      const c = document.createElement('div'); c.className = 'pl-cover'; setCover(c, t.cover);
+      const info = document.createElement('div');
+      const n = document.createElement('div'); n.className = 'pl-name'; n.textContent = t.title;
+      const a = document.createElement('div'); a.className = 'pl-artist'; a.textContent = t.artist || '';
+      info.append(n, a);
+      const st = document.createElement('div'); st.className = 'pl-state'; st.textContent = '▶';
+      li.append(c, info, st);
+      li.onclick = () => { load(i); audio.play(); };
+      li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); li.onclick(); } };
+      ul.appendChild(li);
+    });
+  }
+
+  function markList() {
+    [...$('playlist').children].forEach((li, i) => {
+      li.classList.toggle('current', i === idx);
+      const st = li.querySelector('.pl-state');
+      if (st) st.textContent = (i === idx && !audio.paused) ? '🔊' : '▶';
+    });
+  }
+
+  function load(i) {
+    if (!TRACKS.length) return;
+    idx = (i + TRACKS.length) % TRACKS.length;
+    const t = TRACKS[idx];
+    audio.src = t.src;
+    $('title').textContent = t.title;
+    $('artist').textContent = t.artist ? '👤 ' + t.artist : '';
+    $('desc').textContent = t.description || '';
+    setCover($('cover'), t.cover);
+    const box = $('links'); box.textContent = '';
+    (t.links || []).forEach(l => {
+      const href = safeUrl(l.url); if (!href) return;
+      const a = document.createElement('a');
+      a.href = href; a.textContent = linkIcon(href) + ' ' + (l.name || 'Посилання');
+      if (/^https?:/i.test(href)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      box.appendChild(a);
+    });
+    seek.value = 0; fill(seek, 0, 1); $('cur').textContent = '0:00'; $('dur').textContent = '0:00';
+    markList();
+  }
+
+  function sync() {
+    $('play').textContent = audio.paused ? '▶' : '⏸';
+    wmp.classList.toggle('playing', !audio.paused);
+    markList();
+  }
+
+  $('play').onclick = () => {
+    if (idx < 0) load(0);
+    audio.paused ? audio.play() : audio.pause();
+  };
+  $('prev').onclick = () => { const was = !audio.paused; if (audio.currentTime > 3) audio.currentTime = 0; else load(idx - 1); if (was || audio.currentTime === 0) audio.play(); };
+  $('next').onclick = () => { load(idx + 1); audio.play(); };
+  $('back').onclick = () => { audio.currentTime = Math.max(0, audio.currentTime - 10); };
+  $('fwd').onclick = () => { if (isFinite(audio.duration)) audio.currentTime = Math.min(audio.duration, audio.currentTime + 10); };
+  $('loop').onclick = () => { audio.loop = !audio.loop; $('loop').classList.toggle('on', audio.loop); };
+
+  audio.addEventListener('play', sync);
+  audio.addEventListener('pause', sync);
+  audio.addEventListener('loadedmetadata', () => { $('dur').textContent = fmt(audio.duration); });
+  audio.addEventListener('timeupdate', () => {
+    if (dragging || !isFinite(audio.duration)) return;
+    seek.value = audio.currentTime / audio.duration * 1000;
+    fill(seek, seek.value, 1000);
+    $('cur').textContent = fmt(audio.currentTime);
+  });
+  audio.addEventListener('ended', () => {
+    if (TRACKS.length > 1) { load(idx + 1); audio.play(); } else sync();
+  });
+  audio.addEventListener('error', () => { $('status').textContent = 'Не вдалося завантажити файл: ' + (TRACKS[idx] ? TRACKS[idx].src : ''); });
+
+  seek.addEventListener('input', () => {
+    dragging = true;
+    fill(seek, seek.value, 1000);
+    if (isFinite(audio.duration)) $('cur').textContent = fmt(seek.value / 1000 * audio.duration);
+  });
+  seek.addEventListener('change', () => {
+    if (isFinite(audio.duration)) audio.currentTime = seek.value / 1000 * audio.duration;
+    dragging = false;
+  });
+
+  vol.addEventListener('input', () => { audio.volume = vol.value / 100; fill(vol, vol.value, 100); });
+  audio.volume = vol.value / 100; fill(vol, vol.value, 100); fill(seek, 0, 1);
+
+  renderList();
+  load(0);
+})();
+</script>
+
+</body>
+</html>
